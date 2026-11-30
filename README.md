@@ -1,2 +1,1 @@
-# xbet-master-class-analysis
-Official website project for 1XBET MASTER CLASS ANALYSIS, featuring free predictions, VIP subscriptions, and Orange Money payments.
+Deploy with Firebase CLI from the project root using `firebase deploy --only functions`. Requires Node.js 20 and secure Firebase authentication.
