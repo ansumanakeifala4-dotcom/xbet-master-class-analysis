@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808"><title>1XBET MASTER CLASS ANALYSIS</title>
+<style>
+:root{--gold:#d7ad48;--bg:#080808;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:16px Arial,sans-serif}
+header{padding:26px 18px;text-align:center;background:linear-gradient(120deg,#080808,#28200e);border-bottom:1px solid #72591e}
+h1{color:var(--gold);font-size:clamp(24px,5vw,38px);margin:8px 0}header p{color:#ddd}
+main{max-width:980px;margin:auto;padding:18px}.panel{background:var(--panel);border:1px solid #393023;border-radius:14px;padding:18px;margin:16px 0}
+h2{color:var(--gold);margin-top:0}.row{display:flex;gap:10px;flex-wrap:wrap}input,select,button{padding:12px;border-radius:8px;border:1px solid #555;background:#0d0d0d;color:white;font-size:15px;max-width:100%}input,select{flex:1;min-width:180px}button{background:var(--gold);color:#111;font-weight:bold;border:0;cursor:pointer}button.secondary{background:#292929;color:#fff;border:1px solid #555}button:disabled{opacity:.5}.muted{color:var(--muted);font-size:14px}.hidden{display:none!important}.prediction{padding:12px;border-bottom:1px solid #333}.tag{color:var(--gold);font-weight:bold}.notice{padding:12px;background:#252014;border-radius:8px;color:#f1d58d}.links a{color:var(--gold);margin-right:18px}.price{font-size:20px;color:var(--gold);font-weight:bold}.status{margin-top:10px;color:#f2d78b;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><h1>1XBET MASTER CLASS ANALYSIS</h1><p>Football analysis • Daily free tips • VIP selections</p>
+<div class="links"><a href="https://chat.whatsapp.com/DEL0MVc61q5DYSpasatDh5?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join WhatsApp Group</a><a href="https://whatsapp.com/channel/0029VbCXcEYBfxnyJm1shf2G" target="_blank" rel="noopener">Follow Channel</a></div></header>
+<main>
+<section class="panel"><h2>Account</h2><div class="row"><input id="email" type="email" placeholder="Email address"><input id="password" type="password" placeholder="Password"></div><div class="row" style="margin-top:10px"><button id="signup">Create account</button><button id="login" class="secondary">Sign in</button><button id="logout" class="secondary hidden">Sign out</button></div><div id="accountStatus" class="status">Create an account or sign in to request VIP access.</div></section>
+<section class="panel"><h2>Free Daily Predictions</h2><div id="freePredictions"><p class="muted">Loading free predictions…</p></div></section>
+<section class="panel"><h2>VIP Membership</h2><p>VIP access is activated only after an administrator verifies the Orange Money payment.</p>
+<div class="row"><div class="panel" style="flex:1"><div>Daily</div><div class="price">Le 100</div></div><div class="panel" style="flex:1"><div>Weekly</div><div class="price">Le 700</div></div><div class="panel" style="flex:1"><div>Monthly</div><div class="price">Le 2,000</div></div></div>
+<p class="notice">Send payment to Orange Money: <strong>+232 78 104 447</strong>. Then submit the sender number and transaction reference below. Do not send your password.</p>
+<div class="row"><select id="package"><option value="daily">Daily — Le 100</option><option value="weekly">Weekly — Le 700</option><option value="monthly">Monthly — Le 2,000</option></select><input id="senderPhone" placeholder="Orange Money sender phone"><input id="transactionRef" placeholder="Transaction reference"></div>
+<div class="row" style="margin-top:10px"><button id="submitPayment">Submit payment for verification</button></div><div id="paymentStatus" class="status"></div></section>
+<section class="panel"><h2>VIP Predictions</h2><div id="vipPredictions"><p class="muted">Sign in and have an active subscription to view VIP selections.</p></div></section>
+<section class="panel"><h2>Administrator</h2><p class="muted">Admin tools are available only to accounts granted the admin role by the project owner. Never grant admin access from this page.</p>
+<div id="adminPanel" class="hidden"><h3>Publish prediction</h3><div class="row"><select id="predType"><option value="free">Free</option><option value="vip">VIP</option></select><select id="predCategory"><option>Correct Score</option><option>Half Time / Full Time</option><option>Corners</option><option>Man-to-Man</option><option>General</option></select><input id="match" placeholder="Match"><input id="selection" placeholder="Prediction / selection"></div><button id="publish" style="margin-top:10px">Publish prediction</button><h3>Pending payments</h3><div id="pendingPayments"></div></div>
+</section>
+<p class="muted">For adults of legal gambling age only. Predictions are analysis, not guarantees. Bet responsibly and only where lawful.</p>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, where, orderBy, limit, getDocs, doc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
+
+const firebaseConfig = {
+  "apiKey": "AIzaSyAJSeIGwJ1WL5PcaYDL8L1gWGtL2TNWhOo",
+  "authDomain": "xbet-master-class-analysis.firebaseapp.com",
+  "projectId": "xbet-master-class-analysis",
+  "storageBucket": "xbet-master-class-analysis.firebasestorage.app",
+  "messagingSenderId": "17084641927",
+  "appId": "1:17084641927:web:0affde01148b555f1cfe22",
+  "measurementId": "G-6G7SFD5V28"
+};
+const app = initializeApp(firebaseConfig);
+try { if (await isSupported()) getAnalytics(app); } catch(e) { console.info("Analytics unavailable in this browser",e); }
+const auth = getAuth(app), db = getFirestore(app), functions = getFunctions(app);
+const $ = id => document.getElementById(id);
+let currentUser = null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say = (id,msg) => $(id).textContent = msg;
+async function loadPredictions(type, target) {
+  try {
+    const q = query(collection(db,"predictions"),where("type","==",type),orderBy("createdAt","desc"),limit(30));
+    const snap = await getDocs(q);
+    $(target).innerHTML = snap.empty ? '<p class="muted">No predictions published yet.</p>' : snap.docs.map(d=>{
+      const x=d.data(); return `<div class="prediction"><div class="tag">${esc(x.category || type)}</div><strong>${esc(x.match || "Match")}</strong><div>${esc(x.selection || "")}</div><div class="muted">${x.createdAt?.toDate ? x.createdAt.toDate().toLocaleString() : ""}</div></div>`;
+    }).join("");
+  } catch(e) { $(target).innerHTML = `<p class="muted">Predictions are not available yet. Check Firestore setup and rules. (${esc(e.message)})</p>`; }
+}
+await loadPredictions("free","freePredictions");
+$("signup").onclick = async()=>{try{await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);say("accountStatus","Account created. You are signed in.");}catch(e){say("accountStatus",e.message)}};
+$("login").onclick = async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);say("accountStatus","Signed in.");}catch(e){say("accountStatus",e.message)}};
+$("logout").onclick = ()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ currentUser=user; $("logout").classList.toggle("hidden",!user);
+ $("accountStatus").textContent=user?`Signed in as ${user.email}`:"You are signed out.";
+ $("submitPayment").disabled=!user;
+ if(!user){$("vipPredictions").innerHTML='<p class="muted">Sign in and have an active subscription to view VIP selections.</p>';$("adminPanel").classList.add("hidden");return;}
+ try {const token=await user.getIdTokenResult(true);const admin=token.claims.admin===true;$("adminPanel").classList.toggle("hidden",!admin);
+   const s=await getDoc(doc(db,"subscriptions",user.uid));
+   if(s.exists() && s.data().status==="active" && s.data().expiresAt?.toDate() > new Date()) await loadPredictions("vip","vipPredictions");
+   else $("vipPredictions").innerHTML='<p class="muted">No active VIP subscription. Submit your payment details for manual verification.</p>';
+   if(admin) await loadPending();
+ } catch(e){$("vipPredictions").textContent="VIP status could not be checked: "+e.message;}
+});
+$("submitPayment").onclick=async()=>{
+ if(!currentUser){say("paymentStatus","Please sign in first.");return;}
+ const phone=$("senderPhone").value.trim(), ref=$("transactionRef").value.trim();
+ if(!phone||!ref){say("paymentStatus","Enter the sender phone number and transaction reference.");return;}
+ try{await addDoc(collection(db,"payments"),{uid:currentUser.uid,email:currentUser.email,package:$("package").value,senderPhone:phone,transactionRef:ref,status:"pending",createdAt:serverTimestamp()});say("paymentStatus","Payment request submitted. VIP access will be activated only after the administrator confirms receipt.");}
+ catch(e){say("paymentStatus",e.message);}
+};
+async function loadPending(){
+ try{const snap=await getDocs(query(collection(db,"payments"),where("status","==","pending"),limit(50)));
+ $("pendingPayments").innerHTML=snap.empty?"No pending payments.":snap.docs.map(d=>{let p=d.data();return `<div class="prediction"><b>${esc(p.email)}</b> — ${esc(p.package)} — ${esc(p.senderPhone)} — Ref: ${esc(p.transactionRef)}<br><button data-approve="${d.id}">Approve after checking payment</button></div>`}).join("");
+ document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{if(!confirm("Have you independently confirmed the Orange Money payment was received?"))return;try{await httpsCallable(functions,"adminApprovePayment")({paymentId:b.dataset.approve});b.textContent="Approved";b.disabled=true;}catch(e){alert(e.message)}});
+ }catch(e){$("pendingPayments").textContent=e.message;}
+}
+$("publish").onclick=async()=>{try{await httpsCallable(functions,"adminPublishPrediction")({type:$("predType").value,category:$("predCategory").value,match:$("match").value.trim(),selection:$("selection").value.trim()});alert("Prediction published.");await loadPredictions($("predType").value,$("predType").value==="free"?"freePredictions":"vipPredictions");}catch(e){alert(e.message)}};
+</script>
+</body></html>
